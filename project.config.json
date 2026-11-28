@@ -8,6 +8,14 @@
         "value": "tests"
       },
       {
+        "type": "folder",
+        "value": "docs"
+      },
+      {
+        "type": "folder",
+        "value": ".github"
+      },
+      {
         "type": "file",
         "value": "README.md"
       },
