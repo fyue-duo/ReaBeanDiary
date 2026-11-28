@@ -8,7 +8,9 @@
 
 ![WeChat MiniProgram](https://img.shields.io/badge/WeChat-MiniProgram-07C160?logo=wechat&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-35%20passed-brightgreen)
+[![tests](https://github.com/fyue-duo/ReaBeanDiary/actions/workflows/test.yml/badge.svg)](https://github.com/fyue-duo/ReaBeanDiary/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/fyue-duo/ReaBeanDiary)](https://github.com/fyue-duo/ReaBeanDiary/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Storage](https://img.shields.io/badge/storage-local%20v2-DF83A7)
 
 </div>
