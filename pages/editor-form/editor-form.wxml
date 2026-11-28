@@ -87,7 +87,7 @@
       </view>
 
       <view
-        wx:if="{{images.length < 9}}"
+        wx:if="{{9 > images.length}}"
         class="image-add"
         bindtap="chooseImages"
       >
