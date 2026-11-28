@@ -72,7 +72,7 @@ flowchart LR
     TabBar[custom-tab-bar]
   end
 
-  Storage[(本地存储<br/>DIARY_INDEX_V2 + DIARY_ITEM_&lt;id&gt;)]
+  Storage[(本地存储<br/>DIARY_INDEX_V2 + DIARY_ITEM_id)]
   Cloud[cloudfunctions/aiAssistant]
   Usage[(云数据库<br/>ai_usage)]
   DeepSeek[DeepSeek API]
