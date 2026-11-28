@@ -1,0 +1,167 @@
+<view class="calendar-page">
+
+<!-- 顶部标题 -->
+<view class="calendar-header">
+  <view>
+    <view class="page-title">时光日历</view>
+    <view class="page-subtitle">把每一个值得纪念的日子收藏起来 ♡</view>
+  </view>
+  <view class="flower">🌷</view>
+</view>
+
+<!-- 月份切换 -->
+<view class="month-card">
+  <view class="month-top">
+    <view class="month-arrow" bindtap="prevMonth">‹</view>
+
+    <view class="month-center">
+      <view class="month-title">{{monthText}}</view>
+      <view class="month-subtitle">
+        本月记录了 {{monthDiaryCount}} 篇日记
+      </view>
+    </view>
+
+    <view class="month-arrow" bindtap="nextMonth">›</view>
+  </view>
+
+  <view class="today-button" bindtap="goToday">
+    回到今天
+  </view>
+
+  <!-- 星期 -->
+  <view class="week-row">
+    <view
+      class="week-item"
+      wx:for="{{weekDays}}"
+      wx:key="*this"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 日期 -->
+  <view class="days-grid">
+    <view
+      wx:for="{{calendarDays}}"
+      wx:key="dateKey"
+      class="day-cell {{item.isCurrentMonth ? '' : 'other-month'}} {{item.isSelected ? 'selected' : ''}} {{item.isToday ? 'today' : ''}}"
+      data-date-key="{{item.dateKey}}"
+      bindtap="onSelectDate"
+    >
+      <view class="day-number">
+        {{item.day}}
+      </view>
+
+      <view
+        wx:if="{{item.hasDiary}}"
+        class="diary-marker"
+      >
+        <text wx:if="{{item.moodEmoji}}">
+          {{item.moodEmoji}}
+        </text>
+        <view wx:else class="pink-dot"></view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 图例 -->
+  <view class="calendar-legend">
+    <view class="legend-item">
+      <view class="legend-dot"></view>
+      <text>有日记</text>
+    </view>
+
+    <view class="legend-item">
+      <view class="legend-today"></view>
+      <text>今天</text>
+    </view>
+  </view>
+</view>
+
+<!-- 当日记录 -->
+<view class="diary-section">
+
+  <view class="section-header">
+    <view>
+      <view class="section-title">这一天的故事</view>
+      <view class="section-date">{{selectedDateText}}</view>
+    </view>
+
+    <view class="diary-count">
+      {{selectedDiaryCount}} 篇
+    </view>
+  </view>
+
+  <!-- 有日记 -->
+  <view wx:if="{{selectedDiaries.length > 0}}">
+    <view
+      class="diary-card"
+      wx:for="{{selectedDiaries}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="openDiary"
+    >
+      <view class="diary-card-top">
+        <view class="diary-mood">
+          {{item.moodEmoji || '🌸'}}
+        </view>
+
+        <view class="diary-card-info">
+          <view class="diary-title">
+            {{item.displayTitle}}
+          </view>
+
+          <view class="diary-time">
+            {{item.weather ? item.weather + ' · ' : ''}}
+            {{item.isPinned ? '📌 置顶日记' : '我的日记'}}
+          </view>
+        </view>
+
+        <view class="diary-arrow">›</view>
+      </view>
+
+      <view
+        wx:if="{{item.content}}"
+        class="diary-content"
+      >
+        {{item.content}}
+      </view>
+
+      <view
+        wx:if="{{item.images && item.images.length > 0}}"
+        class="image-count"
+      >
+        📷 {{item.images.length}} 张图片
+      </view>
+
+      <view wx:if="{{item.tags && item.tags.length > 0}}" class="tag-row">
+        <text
+          wx:for="{{item.tags}}"
+          wx:for-item="tag"
+          wx:key="*this"
+          class="diary-tag"
+        >
+          #{{tag}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 没有日记 -->
+  <view wx:else class="empty-card">
+    <view class="empty-flower">🌼</view>
+    <view class="empty-title">这一天还没有留下故事</view>
+    <view class="empty-subtitle">生活里的小美好，值得被记录</view>
+    <view class="write-button" bindtap="goWrite">
+      ✏️ 去写日记
+    </view>
+  </view>
+
+</view>
+
+<view class="bottom-tip">
+  每一个平凡的日子，都值得被珍藏 ♡
+</view>
+
+</view>

@@ -1,0 +1,12 @@
+{
+  "name": "redbean-diary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "红豆日记 - 微信原生小程序",
+  "scripts": {
+    "test": "node --test tests"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

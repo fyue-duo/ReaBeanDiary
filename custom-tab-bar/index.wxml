@@ -1,0 +1,14 @@
+<view style="position:fixed;bottom:0;left:0;right:0;height:110rpx;background:#ffffff;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1rpx solid #eeeeee;">
+
+<view
+  wx:for="{{list}}"
+  wx:key="pagePath"
+  data-index="{{index}}"
+  bindtap="onTabTap"
+  style="flex:1;height:110rpx;display:flex;flex-direction:column;justify-content:center;align-items:center;color:{{selected === index ? '#DF83A7' : '#B8AAB1'}};"
+>
+  <text style="font-size:38rpx;">{{item.icon}}</text>
+  <text style="font-size:22rpx;margin-top:6rpx;">{{item.text}}</text>
+</view>
+
+</view>

@@ -1,0 +1,197 @@
+page {
+  background: #fff7fa;
+  min-height: 100%;
+}
+
+.settings-page {
+  padding: 36rpx 28rpx 50rpx;
+  box-sizing: border-box;
+}
+
+.page-header {
+  margin-bottom: 32rpx;
+}
+
+.page-title {
+  font-size: 46rpx;
+  font-weight: bold;
+  color: #5d414d;
+}
+
+.page-subtitle {
+  font-size: 23rpx;
+  color: #b18c9b;
+  margin-top: 10rpx;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe0eb, #fff0f5);
+  border-radius: 30rpx;
+  padding: 32rpx 24rpx;
+  margin-bottom: 26rpx;
+  box-shadow: 0 8rpx 24rpx rgba(224, 148, 174, 0.12);
+}
+
+.avatar-box {
+  width: 110rpx;
+  height: 110rpx;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 54rpx;
+  border: 5rpx solid #ffffff;
+}
+
+.avatar-image {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  border: 5rpx solid #ffffff;
+  box-sizing: border-box;
+}
+
+.avatar-edit {
+  position: absolute;
+  right: -8rpx;
+  bottom: -5rpx;
+  background: #df83a7;
+  color: #ffffff;
+  font-size: 19rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 20rpx;
+}
+.profile-info {
+  flex: 1;
+  margin-left: 22rpx;
+  min-width: 0;
+}
+
+.nickname {
+  font-size: 32rpx;
+  color: #684957;
+  font-weight: bold;
+}
+
+.signature {
+  font-size: 22rpx;
+  color: #a17e8e;
+  margin-top: 12rpx;
+}
+
+.edit-btn {
+  color: #d66f96;
+  background: #ffffff;
+  padding: 12rpx 22rpx;
+  border-radius: 30rpx;
+  font-size: 22rpx;
+}
+
+.record-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx 20rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 6rpx 20rpx rgba(180, 130, 150, 0.07);
+}
+
+.record-item {
+  flex: 1;
+  text-align: center;
+}
+
+.record-number {
+  font-size: 46rpx;
+  color: #d66f96;
+  font-weight: bold;
+}
+
+.record-label {
+  font-size: 23rpx;
+  color: #987585;
+  margin-top: 10rpx;
+}
+
+.record-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #f8e5ed;
+}
+
+.menu-card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 26rpx;
+  box-shadow: 0 6rpx 20rpx rgba(180, 130, 150, 0.07);
+}
+
+.menu-title {
+  font-size: 28rpx;
+  color: #684957;
+  font-weight: bold;
+  margin-bottom: 18rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  min-height: 92rpx;
+  border-bottom: 1rpx solid #fff0f5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 54rpx;
+  font-size: 34rpx;
+}
+
+.menu-name {
+  flex: 1;
+  font-size: 26rpx;
+  color: #775564;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #cba8b7;
+}
+
+.version {
+  text-align: center;
+  color: #c5a4b2;
+  font-size: 21rpx;
+  margin-top: 36rpx;
+}
+
+.bottom-note {
+  text-align: center;
+  color: #c5a4b2;
+  font-size: 22rpx;
+  margin-top: 16rpx;
+  padding-bottom: 20rpx;
+}
+.backup-note {
+  color: #b18c9b;
+  font-size: 21rpx;
+  line-height: 1.7;
+  padding: 18rpx 0 4rpx;
+  border-top: 1rpx solid #fff0f5;
+  margin-top: 12rpx;
+}

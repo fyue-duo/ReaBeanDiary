@@ -1,0 +1,101 @@
+<view class="detail-page">
+
+<view class="detail-header">
+  <text class="back-btn" bindtap="goBack">‹ 返回</text>
+  <text class="header-title">日记详情</text>
+  <view class="edit-btn" bindtap="editDiary">
+  ✏️ 编辑
+</view>
+</view>
+
+<view wx:if="{{loading}}" class="empty-tip">
+  正在打开日记...
+</view>
+
+<view wx:elif="{{diary}}" class="detail-content">
+
+  <view class="detail-card">
+
+    <view class="pin-row">
+      <text class="date-text">{{dateText}}</text>
+      <text
+        class="pin-btn"
+        bindtap="togglePinned"
+      >
+        {{diary.isPinned ? '📌 已置顶' : '＋ 置顶'}}
+      </text>
+    </view>
+
+    <view class="detail-title">
+      {{diary.title || '无标题日记'}}
+    </view>
+
+    <view class="detail-time">
+      {{timeText}} · 红豆日记
+    </view>
+
+    <view class="detail-tags">
+      <text
+        wx:for="{{diary.tags}}"
+        wx:key="*this"
+        class="tag"
+      >
+        #{{item}}
+      </text>
+    </view>
+
+    <view class="detail-text">
+      {{diary.content || '这篇日记还没有填写正文。'}}
+    </view>
+
+    <view wx:if="{{diary.images && diary.images.length}}" class="image-list">
+      <image
+        wx:for="{{diary.images}}"
+        wx:key="*this"
+        src="{{item}}"
+        mode="aspectFill"
+        class="diary-image"
+        data-src="{{item}}"
+        bindtap="previewImage"
+      />
+    </view>
+
+    <view class="info-section">
+      <view wx:if="{{diary.mood}}" class="info-item">
+        <text>今日心情</text>
+        <text>{{moodEmoji}} {{diary.mood}}</text>
+      </view>
+
+      <view wx:if="{{diary.weather}}" class="info-item">
+        <text>今日天气</text>
+        <text>{{weatherEmoji}} {{diary.weather}}</text>
+      </view>
+
+      <view wx:if="{{diary.location}}" class="info-item">
+        <text>记录地点</text>
+        <text>{{diary.location}}</text>
+      </view>
+
+      <view class="info-item">
+        <text>日记状态</text>
+        <text>{{diary.isPrivate ? '📱 仅保存在本机' : '🌷 已关闭'}}</text>
+      </view>
+    </view>
+
+  </view>
+
+  <button class="delete-btn" bindtap="deleteDiary">
+    删除这篇日记
+  </button>
+
+  <view class="bottom-tip">每一段回忆，都值得珍藏 ♡</view>
+
+</view>
+
+<view wx:else class="empty-tip">
+  <text class="empty-emoji">🌷</text>
+  <text>暂时没有找到这篇日记</text>
+  <button class="back-home-btn" bindtap="goBack">返回</button>
+</view>
+
+</view>

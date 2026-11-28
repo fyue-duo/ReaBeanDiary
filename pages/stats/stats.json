@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "日记统计",
+  "navigationBarBackgroundColor": "#FFF8FB",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFF8FB",
+  "enablePullDownRefresh": true
+}

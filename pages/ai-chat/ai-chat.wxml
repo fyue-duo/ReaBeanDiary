@@ -1,0 +1,139 @@
+
+<view class="page">
+
+<view class="top-card">
+  <view class="top-title">
+    <view>
+      <view class="main-title">红豆 AI</view>
+      <view class="sub-title">今天的心情，还好吗？</view>
+    </view>
+    <view class="clear-btn" bindtap="clearHistory">清空记录</view>
+  </view>
+
+  <view class="welcome">
+    <view class="bean-icon">🌷</view>
+    <view class="welcome-text">
+      <view class="welcome-title">嗨，我在这里。</view>
+      <view class="welcome-desc">
+        不用假装开心，也不用组织语言。
+        想说什么，都可以慢慢告诉我。
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="style-panel">
+  <view class="section-title">选择陪伴方式</view>
+
+  <view class="style-list">
+    <view
+      class="style-item {{style === 'mixed' ? 'active' : ''}}"
+      data-style="mixed"
+      bindtap="changeStyle"
+    >💗 三种结合</view>
+
+    <view
+      class="style-item {{style === 'gentle' ? 'active' : ''}}"
+      data-style="gentle"
+      bindtap="changeStyle"
+    >🌷 温柔倾听</view>
+
+    <view
+      class="style-item {{style === 'rational' ? 'active' : ''}}"
+      data-style="rational"
+      bindtap="changeStyle"
+    >🧠 理性分析</view>
+
+    <view
+      class="style-item {{style === 'friend' ? 'active' : ''}}"
+      data-style="friend"
+      bindtap="changeStyle"
+    >☕ 朋友聊天</view>
+  </view>
+
+  <view class="current-style">
+    当前模式：{{styleName}}
+  </view>
+</view>
+
+<scroll-view
+  class="chat-area"
+  scroll-y
+  scroll-with-animation
+  scroll-into-view="bottom-anchor"
+>
+  <view wx:if="{{messages.length === 0}}" class="empty-chat">
+    <view class="empty-emoji">☁️</view>
+    <view class="empty-title">今天有什么想说的？</view>
+    <view class="empty-desc">
+      开心的事、委屈的事，或者没有原因的低落，
+      都可以告诉我。
+    </view>
+  </view>
+
+  <block wx:for="{{messages}}" wx:key="id">
+    <view class="message-row {{item.role === 'user' ? 'user-row' : 'ai-row'}}">
+
+      <view wx:if="{{item.role === 'assistant'}}" class="avatar">
+        🌷
+      </view>
+
+      <view class="message-bubble {{item.role === 'user' ? 'user-bubble' : 'ai-bubble'}}">
+        {{item.content}}
+      </view>
+
+      <view wx:if="{{item.role === 'user'}}" class="user-avatar">
+        💗
+      </view>
+
+    </view>
+  </block>
+
+  <view wx:if="{{loading}}" class="message-row ai-row">
+    <view class="avatar">🌷</view>
+    <view class="message-bubble ai-bubble loading-text">
+      红豆正在认真听你说……
+    </view>
+  </view>
+
+  <view id="bottom-anchor" class="bottom-anchor"></view>
+</scroll-view>
+
+<view class="bottom-panel">
+
+  <view class="action-row">
+    <view class="analyze-btn" bindtap="analyzeMood">
+      ✨ 分析我的心情
+    </view>
+    <view class="privacy-text">
+      🔒 聊天记录保存在本机
+    </view>
+  </view>
+
+  <view class="input-row">
+    <input
+      class="chat-input"
+      value="{{inputText}}"
+      placeholder="说说你现在的感受……"
+      placeholder-class="input-placeholder"
+      confirm-type="send"
+      bindinput="onInput"
+      bindconfirm="sendMessage"
+      maxlength="3000"
+      disabled="{{loading}}"
+    />
+
+    <button
+      class="send-btn"
+      bindtap="sendMessage"
+      disabled="{{loading || !canSend}}"
+    >发送</button>
+  </view>
+
+  <view class="bottom-tip">
+    红豆会认真倾听，但不能代替专业心理咨询。
+  </view>
+
+</view>
+
+</view>

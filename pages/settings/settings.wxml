@@ -1,0 +1,120 @@
+<view class="settings-page">
+
+<view class="page-header">
+  <view class="page-title">我的小天地</view>
+  <view class="page-subtitle">生活有迹可循，温柔值得收藏 ♡</view>
+</view>
+
+<!-- 个人资料 -->
+<view class="profile-card">
+  <view class="avatar-box" bindtap="chooseAvatar">
+    <image
+      wx:if="{{avatarUrl}}"
+      class="avatar-image"
+      src="{{avatarUrl}}"
+      mode="aspectFill"
+    />
+    <view wx:else class="avatar">🌷</view>
+    <view class="avatar-edit">更换</view>
+  </view>
+
+  <view class="profile-info">
+    <view class="nickname">{{nickname}}</view>
+    <view class="signature">{{signature}}</view>
+  </view>
+
+  <view class="edit-btn" bindtap="editNickname">编辑</view>
+</view>
+
+<!-- 日记统计 -->
+<view class="record-card">
+  <view class="record-item">
+    <view class="record-number">{{totalCount}}</view>
+    <view class="record-label">我的日记</view>
+  </view>
+  <view class="record-divider"></view>
+  <view class="record-item">
+    <view class="record-number">{{recordDays}}</view>
+    <view class="record-label">记录天数</view>
+  </view>
+</view>
+<!-- AI 心情陪伴 -->
+<view class="menu-card ai-entry-card">
+  <view class="menu-title">心情陪伴</view>
+
+  <view class="menu-item" bindtap="openAIChat">
+    <view class="menu-icon">🌷</view>
+    <view class="menu-name">红豆 AI 心情陪伴</view>
+    <view class="menu-arrow">›</view>
+  </view>
+
+  <view class="backup-note">
+    随时和红豆聊聊心情，让每一种情绪都被温柔看见 ♡
+  </view>
+</view>
+<!-- 日常设置 -->
+<view class="menu-card">
+  <view class="menu-title">日常设置</view>
+
+  <view class="menu-item" bindtap="editNickname">
+    <view class="menu-icon">💗</view>
+    <view class="menu-name">修改昵称</view>
+    <view class="menu-arrow">›</view>
+  </view>
+
+  <view class="menu-item" bindtap="chooseAvatar">
+    <view class="menu-icon">🌷</view>
+    <view class="menu-name">更换头像</view>
+    <view class="menu-arrow">›</view>
+  </view>
+
+  <view class="menu-item" bindtap="showAbout">
+    <view class="menu-icon">🌸</view>
+    <view class="menu-name">关于红豆日记</view>
+    <view class="menu-arrow">›</view>
+  </view>
+</view>
+
+
+<!-- 数据安全中心 -->
+<view class="menu-card">
+  <view class="menu-title">数据安全中心</view>
+
+  <view class="menu-item" bindtap="createBackup">
+  <view class="menu-icon">📦</view>
+  <view class="menu-name">备份我的日记</view>
+  <view class="menu-arrow">›</view>
+</view>
+
+<view class="menu-item" bindtap="shareLatestBackup">
+  <view class="menu-icon">💌</view>
+  <view class="menu-name">分享最近一次备份</view>
+  <view class="menu-arrow">›</view>
+</view>
+
+  <view class="menu-item" bindtap="importBackup">
+    <view class="menu-icon">📥</view>
+    <view class="menu-name">恢复日记备份</view>
+    <view class="menu-arrow">›</view>
+  </view>
+
+  <view class="backup-note">
+    建议定期备份，给珍贵的回忆多一份保障 ♡
+  </view>
+</view>
+
+<!-- 数据管理 -->
+<view class="menu-card">
+  <view class="menu-title">数据管理</view>
+
+  <view class="menu-item" bindtap="clearDiaries">
+    <view class="menu-icon">🗑️</view>
+    <view class="menu-name">清空所有日记</view>
+    <view class="menu-arrow">›</view>
+  </view>
+</view>
+
+<view class="version">红豆日记 · Version {{version}}</view>
+<view class="bottom-note">愿你永远有记录生活的热情 ♡</view>
+
+</view>

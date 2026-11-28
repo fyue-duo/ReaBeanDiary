@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/calendar/calendar",
+    "pages/detail/detail",
+    "pages/stats/stats",
+    "pages/settings/settings",
+    "pages/editor-form/editor-form",
+    "pages/ai-chat/ai-chat"
+  ],
+  "window": {
+    "navigationBarTitleText": "红豆日记",
+    "navigationBarBackgroundColor": "#FFF5F7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF5F7",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {},
+  "tabBar": {
+    "custom": true,
+    "color": "#B8AAB1",
+    "selectedColor": "#DF83A7",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "text": "日历"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "我的"
+      }
+    ]
+  }
+}

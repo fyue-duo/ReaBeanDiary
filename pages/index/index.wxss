@@ -1,0 +1,351 @@
+page {
+  background: #fff5f7;
+  color: #59464b;
+  min-height: 100%;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 30rpx 30rpx 50rpx;
+}
+
+/* 顶部区域 */
+.header {
+  padding: 20rpx 8rpx 10rpx;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-name {
+  font-size: 46rpx;
+  font-weight: bold;
+  color: #59434b;
+  letter-spacing: 2rpx;
+}
+
+.app-heart {
+  color: #ed91a8;
+  font-size: 30rpx;
+}
+
+.greeting {
+  font-size: 25rpx;
+  color: #a78c95;
+  margin-top: 14rpx;
+}
+
+.header-decoration {
+  font-size: 75rpx;
+  padding-right: 15rpx;
+}
+
+.date-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 22rpx;
+  padding: 23rpx 25rpx;
+  margin-top: 35rpx;
+  box-shadow: 0 6rpx 22rpx rgba(211, 157, 172, 0.09);
+}
+
+.date-icon {
+  font-size: 34rpx;
+  margin-right: 15rpx;
+}
+
+.date-text {
+  font-size: 25rpx;
+  color: #806873;
+  flex: 1;
+}
+
+.date-count {
+  font-size: 21rpx;
+  color: #d88da2;
+}
+
+/* 统计卡片 */
+.summary {
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin-top: 25rpx;
+  padding: 28rpx 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 6rpx 22rpx rgba(211, 157, 172, 0.08);
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-number {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #df8fa5;
+}
+
+.summary-label {
+  margin-top: 9rpx;
+  font-size: 21rpx;
+  color: #a58d95;
+}
+
+.summary-line {
+  width: 1rpx;
+  height: 55rpx;
+  background: #f4e8ec;
+}
+
+/* 搜索框 */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 50rpx;
+  height: 82rpx;
+  margin-top: 32rpx;
+  padding: 0 28rpx;
+  box-sizing: border-box;
+}
+
+.search-icon {
+  color: #d895a8;
+  font-size: 42rpx;
+  margin-right: 15rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 25rpx;
+  color: #59464b;
+}
+
+.search-placeholder {
+  color: #c6afb7;
+}
+
+.search-clear {
+  color: #c5a4af;
+  font-size: 38rpx;
+  padding: 0 8rpx;
+}
+
+/* 标题区域 */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 42rpx 5rpx 25rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #59434b;
+}
+
+.section-subtitle {
+  font-size: 22rpx;
+  color: #b49ca4;
+  margin-top: 10rpx;
+}
+
+.write-button {
+  background: #f2b1c1;
+  color: #ffffff;
+  font-size: 24rpx;
+  padding: 17rpx 25rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 5rpx 12rpx rgba(222, 143, 165, 0.18);
+}
+
+/* 筛选按钮 */
+.filter-list {
+  display: flex;
+  gap: 18rpx;
+  margin: 0 0 25rpx 5rpx;
+}
+
+.filter-item {
+  padding: 13rpx 28rpx;
+  border-radius: 35rpx;
+  background: #ffffff;
+  color: #ae929d;
+  font-size: 23rpx;
+}
+
+.filter-active {
+  background: #f1b1c1;
+  color: #ffffff;
+}
+
+/* 日记卡片 */
+.diary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 23rpx;
+}
+
+.diary-card {
+  background: #ffffff;
+  border-radius: 25rpx;
+  padding: 28rpx;
+  box-shadow: 0 7rpx 22rpx rgba(211, 157, 172, 0.08);
+}
+
+.diary-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.diary-date {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.diary-day {
+  font-size: 23rpx;
+  color: #d68da1;
+  font-weight: bold;
+}
+
+.diary-time {
+  font-size: 21rpx;
+  color: #bba8ae;
+}
+
+.diary-badges {
+  display: flex;
+  gap: 10rpx;
+}
+
+.pinned-badge,
+.private-badge {
+  font-size: 19rpx;
+  color: #d28da0;
+  background: #fff2f5;
+  padding: 7rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.private-badge {
+  color: #a995a0;
+  background: #f8f4f6;
+}
+
+.diary-title-row {
+  display: flex;
+  align-items: center;
+  margin-top: 23rpx;
+}
+
+.diary-mood {
+  font-size: 35rpx;
+  margin-right: 13rpx;
+}
+
+.diary-title {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #59464b;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.diary-content {
+  color: #927e85;
+  font-size: 24rpx;
+  line-height: 1.8;
+  margin-top: 17rpx;
+  word-break: break-all;
+}
+
+.diary-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f8edf0;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.diary-tag {
+  color: #d48da1;
+  background: #fff4f6;
+  border-radius: 20rpx;
+  padding: 7rpx 14rpx;
+  font-size: 20rpx;
+}
+
+.image-count {
+  color: #b69da6;
+  font-size: 21rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  background: #ffffff;
+  border-radius: 25rpx;
+  margin-top: 15rpx;
+  padding: 65rpx 25rpx;
+  text-align: center;
+}
+
+.empty-illustration {
+  font-size: 90rpx;
+  margin-bottom: 25rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #755d66;
+}
+
+.empty-description {
+  color: #b49da6;
+  font-size: 23rpx;
+  margin-top: 17rpx;
+}
+
+.empty-button {
+  display: inline-block;
+  margin-top: 32rpx;
+  padding: 18rpx 40rpx;
+  background: #f1b1c1;
+  color: #ffffff;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+}
+
+.search-empty {
+  padding-top: 55rpx;
+  padding-bottom: 55rpx;
+}
+
+/* 底部文字 */
+.bottom-note {
+  text-align: center;
+  color: #c6aab4;
+  font-size: 21rpx;
+  padding: 45rpx 0 25rpx;
+}

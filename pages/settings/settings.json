@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的",
+  "navigationBarBackgroundColor": "#FFF7FA",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFF7FA",
+  "enablePullDownRefresh": false
+}

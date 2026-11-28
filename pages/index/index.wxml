@@ -1,0 +1,173 @@
+<view class="page">
+
+<!-- 顶部问候区域 -->
+<view class="header">
+  <view class="header-top">
+    <view>
+      <view class="app-name">红豆日记 <text class="app-heart">♥</text></view>
+      <view class="greeting">{{greeting}}</view>
+    </view>
+
+    <view class="header-decoration">🌷</view>
+  </view>
+
+  <view class="date-card">
+    <view class="date-icon">☁️</view>
+    <view class="date-text">{{todayText}}</view>
+    <view class="date-count">已收藏 {{totalCount}} 篇日记</view>
+  </view>
+</view>
+
+<!-- 日记统计 -->
+<view class="summary">
+  <view class="summary-item">
+    <view class="summary-number">{{totalCount}}</view>
+    <view class="summary-label">全部日记</view>
+  </view>
+
+  <view class="summary-line"></view>
+
+  <view class="summary-item">
+    <view class="summary-number">{{todayCount}}</view>
+    <view class="summary-label">今日记录</view>
+  </view>
+
+  <view class="summary-line"></view>
+
+  <view class="summary-item">
+    <view class="summary-number">♥</view>
+    <view class="summary-label">珍藏时光</view>
+  </view>
+</view>
+
+<!-- 搜索框 -->
+<view class="search-box">
+  <text class="search-icon">⌕</text>
+
+  <input
+    class="search-input"
+    placeholder="搜索日记、心情或标签..."
+    placeholder-class="search-placeholder"
+    value="{{searchKeyword}}"
+    bindinput="onSearchInput"
+  />
+
+  <text
+    wx:if="{{searchKeyword}}"
+    class="search-clear"
+    bindtap="clearSearch"
+  >×</text>
+</view>
+
+<!-- 日记列表标题 -->
+<view class="section-header">
+  <view>
+    <view class="section-title">我的日记本</view>
+    <view class="section-subtitle">把平凡的日子写成诗 ✨</view>
+  </view>
+
+  <view class="write-button" bindtap="createDiary">
+    <text>＋</text>
+    写日记
+  </view>
+</view>
+
+<!-- 筛选 -->
+<view class="filter-list">
+  <view
+    wx:for="{{filters}}"
+    wx:key="value"
+    class="filter-item {{currentFilter === item.value ? 'filter-active' : ''}}"
+    data-filter="{{item.value}}"
+    bindtap="changeFilter"
+  >
+    {{item.label}}
+  </view>
+</view>
+
+<!-- 有日记时显示列表 -->
+<view wx:if="{{displayDiaries.length > 0}}" class="diary-list">
+
+  <view
+    wx:for="{{displayDiaries}}"
+    wx:key="id"
+    class="diary-card"
+    data-id="{{item.id}}"
+    bindtap="openDiary"
+  >
+
+    <view class="diary-card-top">
+      <view class="diary-date">
+        <text class="diary-day">{{item.displayDate}}</text>
+        <text class="diary-time">{{item.displayTime}}</text>
+      </view>
+
+      <view class="diary-badges">
+        <text wx:if="{{item.isPinned}}" class="pinned-badge">📌 置顶</text>
+        <text wx:if="{{item.isPrivate}}" class="private-badge">📱 本机</text>
+      </view>
+    </view>
+
+    <view class="diary-title-row">
+      <view class="diary-mood">{{item.moodEmoji}}</view>
+      <view class="diary-title">
+        {{item.title || '无标题日记'}}
+      </view>
+    </view>
+
+    <view class="diary-content">
+      {{item.preview}}
+    </view>
+
+    <view class="diary-bottom">
+      <view class="tag-list">
+        <text
+          wx:for="{{item.tags}}"
+          wx:for-item="tag"
+          wx:key="*this"
+          class="diary-tag"
+        >
+          #{{tag}}
+        </text>
+      </view>
+
+      <view wx:if="{{item.imageCount > 0}}" class="image-count">
+        🖼 {{item.imageCount}}
+      </view>
+    </view>
+
+  </view>
+
+</view>
+
+<!-- 没有日记时显示空状态 -->
+<view wx:elif="{{!hasDiaries}}" class="empty-state">
+  <view class="empty-illustration">📖</view>
+  <view class="empty-title">这里还空空的呢</view>
+  <view class="empty-description">
+    写下第一篇日记，收藏今天的小美好吧
+  </view>
+
+  <view class="empty-button" bindtap="createDiary">
+    ＋ 写下第一篇日记
+  </view>
+</view>
+
+<!-- 有日记但搜索结果为空 -->
+<view wx:else class="empty-state search-empty">
+  <view class="empty-illustration">🔍</view>
+  <view class="empty-title">没有找到相关日记</view>
+  <view class="empty-description">
+    换个关键词试试看吧
+  </view>
+
+  <view class="empty-button" bindtap="clearSearch">
+    清空搜索
+  </view>
+</view>
+
+<view class="bottom-note">
+  <text>♡</text> 愿每一天都有值得记录的小事 <text>♡</text>
+</view>
+
+</view>

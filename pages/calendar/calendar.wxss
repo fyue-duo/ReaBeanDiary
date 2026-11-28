@@ -1,0 +1,354 @@
+
+page {
+  background: #fff7fa;
+  min-height: 100%;
+}
+
+.calendar-page {
+  padding: 30rpx 26rpx 50rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部 */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15rpx 5rpx 30rpx;
+}
+
+.page-title {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #684957;
+}
+
+.page-subtitle {
+  font-size: 23rpx;
+  color: #b69aa6;
+  margin-top: 12rpx;
+}
+
+.flower {
+  font-size: 65rpx;
+}
+
+/* 月历卡片 */
+.month-card {
+  background: linear-gradient(145deg, #ffffff, #fff0f5);
+  border-radius: 30rpx;
+  padding: 30rpx 22rpx 25rpx;
+  box-shadow: 0 8rpx 25rpx rgba(210, 140, 165, 0.10);
+}
+
+.month-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.month-arrow {
+  width: 65rpx;
+  height: 65rpx;
+  border-radius: 50%;
+  background: #ffe4ee;
+  color: #d66f96;
+  font-size: 48rpx;
+  line-height: 57rpx;
+  text-align: center;
+}
+
+.month-center {
+  text-align: center;
+}
+
+.month-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #684957;
+}
+
+.month-subtitle {
+  font-size: 21rpx;
+  color: #b69aa6;
+  margin-top: 8rpx;
+}
+
+.today-button {
+  width: 135rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  margin: 25rpx auto 30rpx;
+  background: #fce1eb;
+  color: #cf7898;
+  font-size: 22rpx;
+  border-radius: 30rpx;
+}
+
+/* 星期 */
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 15rpx;
+}
+
+.week-item {
+  text-align: center;
+  font-size: 23rpx;
+  color: #b58e9e;
+  font-weight: bold;
+  padding: 12rpx 0;
+}
+
+/* 日期网格 */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 12rpx;
+}
+
+.day-cell {
+  height: 86rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.day-number {
+  font-size: 27rpx;
+  color: #684957;
+}
+
+.other-month .day-number {
+  color: #d9cbd1;
+}
+
+.day-cell.selected {
+  background: #f5c4d7;
+}
+
+.day-cell.selected .day-number {
+  color: #9f496d;
+  font-weight: bold;
+}
+
+.day-cell.today {
+  border: 2rpx solid #df83a7;
+}
+
+.day-cell.today.selected {
+  background: #f5c4d7;
+}
+
+.diary-marker {
+  height: 25rpx;
+  line-height: 25rpx;
+  font-size: 17rpx;
+  text-align: center;
+}
+
+.pink-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #e987ad;
+  margin: 7rpx auto 0;
+}
+
+/* 图例 */
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 45rpx;
+  margin-top: 25rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f8e4ec;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 21rpx;
+  color: #b69aa6;
+}
+
+.legend-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #e987ad;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.legend-today {
+  width: 18rpx;
+  height: 18rpx;
+  border: 2rpx solid #df83a7;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+/* 当日故事 */
+.diary-section {
+  margin-top: 35rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 5rpx 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #684957;
+}
+
+.section-date {
+  font-size: 22rpx;
+  color: #b69aa6;
+  margin-top: 8rpx;
+}
+
+.diary-count {
+  padding: 10rpx 22rpx;
+  border-radius: 30rpx;
+  background: #ffe4ee;
+  color: #d66f96;
+  font-size: 22rpx;
+}
+
+/* 日记卡片 */
+.diary-card {
+  background: #ffffff;
+  border-radius: 25rpx;
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(210, 140, 165, 0.08);
+}
+
+.diary-card-top {
+  display: flex;
+  align-items: center;
+}
+
+.diary-mood {
+  width: 70rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  background: #fff0f5;
+  font-size: 35rpx;
+  margin-right: 20rpx;
+}
+
+.diary-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.diary-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #684957;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diary-time {
+  font-size: 21rpx;
+  color: #b69aa6;
+  margin-top: 9rpx;
+}
+
+.diary-arrow {
+  font-size: 42rpx;
+  color: #d5a5b7;
+}
+
+.diary-content {
+  font-size: 24rpx;
+  color: #866d79;
+  line-height: 1.8;
+  margin-top: 20rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.image-count {
+  font-size: 21rpx;
+  color: #b58e9e;
+  margin-top: 15rpx;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 15rpx;
+}
+
+.diary-tag {
+  color: #ce7899;
+  background: #fff0f5;
+  border-radius: 20rpx;
+  padding: 7rpx 15rpx;
+  font-size: 20rpx;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 空状态 */
+.empty-card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 55rpx 25rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(210, 140, 165, 0.07);
+}
+
+.empty-flower {
+  font-size: 75rpx;
+  margin-bottom: 18rpx;
+}
+
+.empty-title {
+  color: #896c7a;
+  font-size: 27rpx;
+  font-weight: bold;
+}
+
+.empty-subtitle {
+  color: #bba5af;
+  font-size: 22rpx;
+  margin-top: 12rpx;
+}
+
+.write-button {
+  display: inline-block;
+  margin-top: 30rpx;
+  padding: 17rpx 38rpx;
+  background: linear-gradient(135deg, #f5b5ce, #e987ad);
+  color: #ffffff;
+  font-size: 24rpx;
+  border-radius: 40rpx;
+}
+
+/* 底部 */
+.bottom-tip {
+  text-align: center;
+  color: #c2a5b1;
+  font-size: 21rpx;
+  padding: 40rpx 0 20rpx;
+}

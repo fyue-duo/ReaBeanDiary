@@ -1,0 +1,65 @@
+<view class="stats-page">
+  <view class="page-header">
+    <view>
+      <view class="page-title">时光统计</view>
+      <view class="page-subtitle">每一篇日记，都是生活的印记 ♡</view>
+    </view>
+    <view class="header-icon">📖</view>
+  </view>
+
+  <view class="summary-card">
+    <view class="summary-title">我的日记足迹</view>
+    <view class="summary-grid">
+      <view class="summary-item">
+        <view class="summary-number">{{totalCount}}</view>
+        <view class="summary-label">日记总数</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-number">{{monthCount}}</view>
+        <view class="summary-label">本月记录</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-number">{{continuousDays}}</view>
+        <view class="summary-label">连续天数</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">🌷 最近七天</view>
+    <view class="week-chart">
+      <view class="week-item" wx:for="{{weekStats}}" wx:key="label">
+        <view class="bar-area">
+          <view class="bar-count" wx:if="{{item.count > 0}}">{{item.count}}</view>
+          <view class="bar" style="height: {{item.height}}rpx;"></view>
+        </view>
+        <view class="week-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">💗 我的心情日记</view>
+    <view wx:if="{{moodStats.length > 0}}">
+      <view class="mood-item" wx:for="{{moodStats}}" wx:key="mood">
+        <view class="mood-top">
+          <text class="mood-name">{{item.mood}}</text>
+          <text class="mood-count">{{item.count}} 篇 · {{item.percent}}%</text>
+        </view>
+        <view class="progress-bg">
+          <view class="progress-fill" style="{{'width: ' + item.percent + '%;'}}"></view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-mood">
+      还没有心情记录，写下第一篇日记吧 🌸
+    </view>
+  </view>
+
+  <view wx:if="{{!hasDiaries}}" class="empty-tip">
+    <view class="empty-icon">📝</view>
+    <view>你的故事，从第一篇日记开始</view>
+  </view>
+
+  <view class="bottom-note">把平凡的日子，过成闪闪发光的回忆 ✨</view>
+</view>
