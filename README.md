@@ -19,14 +19,14 @@
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/home.png" width="200" alt="首页" /><br/><sub>首页：问候、搜索、日记列表</sub></td>
-    <td align="center"><img src="docs/screenshots/calendar.png" width="200" alt="日历" /><br/><sub>日历：42 格月历、按日查看</sub></td>
-    <td align="center"><img src="docs/screenshots/editor.png" width="200" alt="写日记" /><br/><sub>写日记：心情、天气、标签、图片</sub></td>
+    <td align="center"><img src="docs/screenshots/home.png?v=2" width="200" alt="首页" /><br/><sub>首页：问候、搜索、日记列表</sub></td>
+    <td align="center"><img src="docs/screenshots/calendar.png?v=2" width="200" alt="日历" /><br/><sub>日历：42 格月历、按日查看</sub></td>
+    <td align="center"><img src="docs/screenshots/editor.png?v=2" width="200" alt="写日记" /><br/><sub>写日记：心情、天气、标签、图片</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/stats.png" width="200" alt="统计" /><br/><sub>统计：连续打卡、心情分布</sub></td>
-    <td align="center"><img src="docs/screenshots/ai-chat.png" width="200" alt="AI 陪伴" /><br/><sub>AI：多风格陪伴与心情分析</sub></td>
-    <td align="center"><img src="docs/screenshots/settings.png" width="200" alt="设置" /><br/><sub>设置：备份、恢复、清空</sub></td>
+    <td align="center"><img src="docs/screenshots/stats.png?v=2" width="200" alt="统计" /><br/><sub>统计：连续打卡、心情分布</sub></td>
+    <td align="center"><img src="docs/screenshots/ai-chat.png?v=2" width="200" alt="AI 陪伴" /><br/><sub>AI：多风格陪伴与心情分析</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.png?v=2" width="200" alt="设置" /><br/><sub>设置：备份、恢复、清空</sub></td>
   </tr>
 </table>
 
