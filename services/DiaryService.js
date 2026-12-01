@@ -471,8 +471,11 @@ const DiaryService = {
     const tagSet = new Set(index.tags);
 
     (tags || []).forEach(tag => {
-      if (typeof tag === 'string' && tag.trim()) {
-        tagSet.add(tag.trim());
+      if (tagSet.size >= 100) return;
+
+      if (typeof tag === 'string') {
+        const value = tag.trim().slice(0, 20);
+        if (value) tagSet.add(value);
       }
     });
 

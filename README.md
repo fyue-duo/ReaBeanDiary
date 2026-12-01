@@ -287,7 +287,7 @@ constants/
 custom-tab-bar/     自定义底部导航（5 项，其中「写日记」是动作项）
 cloudfunctions/
   aiAssistant/      AI 云函数（密钥、配额）
-tests/              Node.js 单元测试（35 个）
+tests/              Node.js 单元测试（41 个）
 docs/screenshots/   README 截图
 ```
 
@@ -306,6 +306,18 @@ v2 迁移规则：
 - 索引写失败时保留旧数据，下次启动重试
 - 迁移幂等，中断后可以继续
 - `getAll()` 结果缓存，写操作后失效
+
+---
+
+## 安全边界
+
+- **密钥**：DeepSeek Key 只存在云函数环境变量 `DEEPSEEK_API_KEY`，前端包体和小程序代码里没有 Key。
+- **备份导入**：图片路径必须是 `USER_DATA_PATH` 下的图片，拒绝 `..`、网络地址和非图片扩展名；图片最多 9 张。
+- **字段限制**：日记 id 只允许 `[A-Za-z0-9_-]` 且不超过 64 字符；标签最多 50 个、每个 20 字；标题 100、正文 20000。
+- **云数据库权限**：`ai_usage` 必须设为「仅管理端可读写」，客户端不可读、不可写；否则用户可以改自己的配额。
+- **配额**：当前是读-改-写，高并发下可能少计；严格限流需要原子自增 + 事务（见 Roadmap）。
+- **隐私**：AI 聊天内容会发送给 DeepSeek；本地日记是明文存储，没有加密。上架前需要隐私政策和首次使用同意。
+- **配置文件**：`project.private.config.json` 已 gitignore。
 
 ---
 
@@ -361,8 +373,8 @@ npm test
 | `tests/diary-service.test.js` | 迁移、CRUD、置顶排序、草稿、标签、导入去重、快照 |
 
 ```text
-tests 35
-pass  35
+tests 41
+pass  41
 fail  0
 ```
 

@@ -2,6 +2,7 @@ const {
   MAX_IMAGES,
   MAX_IMAGE_SIZE
 } = require('../constants/config');
+const { isSafeUserImage } = require('../utils/path');
 
 const ImageService = {
 
@@ -59,7 +60,11 @@ const ImageService = {
       const fs = wx.getFileSystemManager();
 
       const extension = tempPath.match(/\.[^./]+$/);
-      const suffix = extension ? extension[0] : '.jpg';
+      const rawSuffix = extension ? extension[0].toLowerCase() : '.jpg';
+      const suffix = ['.jpg', '.jpeg', '.png', '.gif', '.webp']
+        .includes(rawSuffix)
+        ? rawSuffix
+        : '.jpg';
 
       const targetPath =
         `${wx.env.USER_DATA_PATH}/diary_${Date.now()}_${Math.random().toString(36).slice(2, 8)}${suffix}`;
@@ -81,7 +86,8 @@ const ImageService = {
 
   // 删除图片文件
   deleteImage(path) {
-    if (!path || !path.startsWith(wx.env.USER_DATA_PATH)) {
+    // 只允许 USER_DATA_PATH 下的图片；拒绝 ../ 和网络地址
+    if (!isSafeUserImage(path)) {
       return Promise.resolve(false);
     }
 

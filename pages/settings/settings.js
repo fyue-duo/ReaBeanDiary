@@ -6,6 +6,7 @@ const {
   sanitizeDiary,
   validateBackupPayload
 } = require('../../utils/backup');
+const { isSafeUserFile } = require('../../utils/path');
 
 Page({
   data: {
@@ -177,7 +178,7 @@ createBackup() {
 
         if (
           oldBackupPath &&
-          oldBackupPath.indexOf(wx.env.USER_DATA_PATH) === 0
+          isSafeUserFile(oldBackupPath, ['.json'])
         ) {
           try {
             fs.unlinkSync(oldBackupPath);
@@ -235,6 +236,15 @@ shareLatestBackup() {
     wx.showModal({
       title: '还没有备份',
       content: '请先点击「备份我的日记」，生成备份文件。',
+      showCancel: false
+    });
+    return;
+  }
+
+  if (!isSafeUserFile(filePath, ['.json'])) {
+    wx.showModal({
+      title: '备份文件不存在',
+      content: '备份文件可能已被清理，请重新备份一次。',
       showCancel: false
     });
     return;
@@ -373,7 +383,9 @@ shareLatestBackup() {
     }
 
     // 逐条清洗：id 和 createdAt 必须有效，其余字段限制类型和长度
-    const sanitizedDiaries = importedDiaries.map(sanitizeDiary);
+    const sanitizedDiaries = importedDiaries.map(
+      item => sanitizeDiary(item, wx.env.USER_DATA_PATH)
+    );
 
     if (sanitizedDiaries.some(item => !item)) {
       wx.showModal({
